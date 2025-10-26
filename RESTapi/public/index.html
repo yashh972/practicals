@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Postman</title>
+  <style>
+    body { font-family: Arial; margin: 30px; }
+    select, input, button, textarea { margin: 5px; padding: 5px; }
+    textarea { width: 100%; height: 100px; }
+    pre { background: #f4f4f4; padding: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Mini Postman</h1>
+
+  <label>HTTP Method:</label>
+  <select id="method">
+    <option>GET</option>
+    <option>POST</option>
+    <option>PUT</option>
+    <option>DELETE</option>
+  </select>
+
+  <br>
+
+  <label>URL:</label>
+  <input type="text" id="url" placeholder="http://localhost:3000/items" size="50">
+  <br>
+
+  <label>Request Body (JSON for POST/PUT):</label>
+  <textarea id="body" placeholder='{"name":"Apple","quantity":10}'></textarea>
+  <br>
+
+  <button onclick="sendRequest()">Send Request</button>
+
+  <h3>Response:</h3>
+  <pre id="response"></pre>
+
+  <script>
+    async function sendRequest() {
+      const method = document.getElementById("method").value;
+      const url = document.getElementById("url").value;
+      let options = { method, headers: { "Content-Type": "application/json" } };
+
+      // Only include body for POST or PUT
+      if (method === "POST" || method === "PUT") {
+        try {
+          options.body = JSON.stringify(JSON.parse(document.getElementById("body").value));
+        } catch {
+          document.getElementById("response").textContent = "❌ Invalid JSON body";
+          return;
+        }
+      }
+
+      try {
+        const res = await fetch(url, options);
+        const text = await res.text();
+        document.getElementById("response").textContent = text;
+      } catch (err) {
+        document.getElementById("response").textContent = `❌ Error: ${err}`;
+      }
+    }
+  </script>
+</body>
+</html>

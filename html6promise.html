@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Fetch Demo: Promise & Async/Await</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      width: 400px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    button {
+      margin: 8px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .result {
+      margin-top: 15px;
+      background: #f9f9f9;
+      padding: 10px;
+      border-radius: 8px;
+      font-family: monospace;
+      text-align: left;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>API Fetch Demo</h2>
+  <button onclick="fetchWithPromise()">Fetch Users (Promise)</button>
+  <button onclick="fetchWithAsyncAwait()">Fetch Users (Async/Await)</button>
+  <div class="result" id="output">Click a button to fetch data from API.</div>
+</div>
+
+<script>
+  const apiURL = "https://jsonplaceholder.typicode.com/users";
+
+  // 1️⃣ Using Promise
+  function fetchWithPromise() {
+    document.getElementById("output").textContent = "Fetching data using Promise...";
+    fetch(apiURL)
+      .then(response => response.json())
+      .then(data => {
+        displayData(data);
+      })
+      .catch(error => {
+        document.getElementById("output").textContent = "Error: " + error;
+      });
+  }
+
+  // 2️⃣ Using Async/Await
+  async function fetchWithAsyncAwait() {
+    document.getElementById("output").textContent = "Fetching data using Async/Await...";
+    try {
+      const response = await fetch(apiURL);
+      const data = await response.json();
+      displayData(data);
+    } catch (error) {
+      document.getElementById("output").textContent = "Error: " + error;
+    }
+  }
+
+  // Function to display user data
+  function displayData(users) {
+    let html = "<b>Users Fetched:</b><br>";
+    users.forEach(user => {
+      html += `${user.id}. ${user.name} (${user.email})<br>`;
+    });
+    document.getElementById("output").innerHTML = html;
+  }
+</script>
+
+</body>
+</html>

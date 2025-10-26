@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        #studentform{
+            background-color: beige;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            width: 600px;
+            height: auto;
+            padding: 20px;
+            color: rgb(0, 0, 0);
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="studentform">  
+        
+        <h1>Student Form</h1>
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" placeholder="Enter Name... "><br><br>
+        <label for ="email">Email:</label><br>
+        <input type="email" id="email" name="email" placeholder="Enter Email..."><br><br>
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" name="password" placeholder="Enter Password... "><br><br>
+        <label for="phone">Phone Number:</label><br>
+        <input type="tel" id="phone" name="phone" placeholder="Enter Phone Number... "><br><br>
+        <label for=""address">Address:</label><br>
+        <input for="address" type="text" id="address" name="address" placeholder="Enter Address... "><br><br>
+        <label for="photo">Upload Photo:</label><br>
+        <input type="file" id="photo" name="photo" accept=".jpg"><br><br>
+        <label>COURSES</label>
+        <select name="courses" id="courses">
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+            <option value="javascript">JavaScript</option>
+            <option value="python">Python</option>
+            <option value="java">Java</option>
+        </select>
+        <br><br>
+        <input type="submit" value="Submit">
+
+    </form>
+</body>
+</html>

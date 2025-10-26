@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Array Operations Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      width: 400px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    button {
+      margin: 8px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .result {
+      margin-top: 15px;
+      background: #f9f9f9;
+      padding: 10px;
+      border-radius: 8px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Array Operations Demo</h2>
+    <p>Original Array: <span id="original-array"></span></p>
+
+    <button onclick="showMap()">Map</button>
+    <button onclick="showFilter()">Filter</button>
+    <button onclick="showReduce()">Reduce</button>
+
+    <div class="result" id="output">Click a button to see result.</div>
+  </div>
+
+  <script>
+    // Original array
+    var arr = [1, 2, 3, 4];
+    document.getElementById("original-array").textContent = arr.join(", ");
+
+    // Map - multiply by 2
+    function showMap() {
+      var yash = arr.map(function(val){
+        return val * 2;
+      });
+      document.getElementById("output").innerHTML = `<b>Map (x2):</b> [${yash.join(", ")}]`;
+    }
+
+    // Filter - values > 2
+    function showFilter() {
+      var filteredArr = arr.filter(function(val){
+        return val > 2;
+      });
+      document.getElementById("output").innerHTML = `<b>Filter (>2):</b> [${filteredArr.join(", ")}]`;
+    }
+
+    // Reduce - sum of array
+    function showReduce() {
+      var sum = arr.reduce(function(total, val){
+        return total + val;
+      }, 0);
+      document.getElementById("output").innerHTML = `<b>Reduce (Sum):</b> ${sum}`;
+    }
+  </script>
+
+</body>
+</html>
